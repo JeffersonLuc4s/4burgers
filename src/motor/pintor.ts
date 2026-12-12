@@ -58,7 +58,7 @@ void main() {
     tela += fora / max(length(fora), 1e-4) * uTraco;
   }
   float perto = dot(uOlho, mundo) + uNivel * 400.0;
-  gl_Position = vec4(tela.x * uTela.z - 1.0, 1.0 - tela.y * uTela.w, 0.9 - perto / 4000.0, 1.0);
+  gl_Position = vec4(tela.x * uTela.z - 1.0, 1.0 - tela.y * uTela.w, 0.9 - perto / 6400.0, 1.0);
   vNormal = normal; vMundo = mundo; vCor = aCor;
 }`;
 
@@ -113,7 +113,7 @@ void main() {
   cor = vec4(uTinta * a, a);
 }`;
 
-const BRILHO: Record<string, number> = { "pao-de-baixo": 0.08, "pao-de-cima": 0.42, molho: 0.6, carne: 0.05, queijo: 0.3, alface: 0.1, bacon: 0.5, cebola: 0.35, picles: 0.4 };
+const BRILHO: Record<string, number> = { "pao-de-baixo": 0.08, "pao-de-cima": 0.42, molho: 0.6, "molho-alho": 0.35, carne: 0.05, queijo: 0.3, alface: 0.1, bacon: 0.5, cebola: 0.35, picles: 0.4 };
 const brilhoDe = (forma: string) => BRILHO[forma] ?? (forma.startsWith("tomate") ? 0.4 : 0.1);
 
 interface Peca {

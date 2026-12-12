@@ -1,5 +1,6 @@
 ---
 import CardBurger from "./CardBurger.astro";
+import MonteOSeu from "./MonteOSeu.astro";
 import { cardapio } from "../dados/loja";
 ---
 
@@ -9,6 +10,7 @@ import { cardapio } from "../dados/loja";
   <ul class="mt-8 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
     {cardapio.map((burger) => <li><CardBurger burger={burger} /></li>)}
   </ul>
+  <MonteOSeu />
 </section>
 
 <script>

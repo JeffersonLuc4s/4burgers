@@ -100,6 +100,13 @@ function criar(el: HTMLElement, canvas: HTMLCanvasElement, destino: CanvasRender
     rodar();
   });
 
+  // ao entrar na sacola, o hambúrguer dá uma volta rápida
+  el.addEventListener("comemorar", () => {
+    if (CALMO.matches) return;
+    embalo = 13;
+    rodar();
+  });
+
   new ResizeObserver(() => {
     medir();
     if (visivel) desenhar();

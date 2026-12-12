@@ -1,6 +1,6 @@
 # 4burgers: especificação do site
 
-Status: **aprovada em 12/12/2026** · Versão 2 (ver seção 9)
+Status: **aprovada em 12/12/2026** · Versão 3 (ver seção 9)
 
 Mudança no meio do caminho: parar, perguntar e atualizar este arquivo.
 
@@ -21,11 +21,12 @@ Uma página única, nesta ordem.
 |---|---|---|
 | 1 | **Abertura:** a rolagem faz o X-Salada cair parte por parte na mesa | Alta |
 | 2 | **Cardápio:** 4 cards com hambúrguer 3D que gira | Alta |
-| 3 | **Carrinho:** quantidade, observação, unidade de retirada e total | Alta |
+| 3 | **Sacola:** quantidade, observação, unidade de retirada e total | Alta |
 | 4 | **Botão do WhatsApp** com o pedido escrito | Alta |
-| 5 | **Unidades:** Papicu, Aldeota e Meireles, com horário | Média |
-| 6 | **Rodapé** com o aviso de projeto fictício | Média |
-| 7 | Imagem de compartilhamento, ícone da aba e página 404 | Média |
+| 5 | **Monte o seu:** área que abre dentro do cardápio, em que a pessoa monta o dela e vê cada parte cair na mesa | Alta |
+| 6 | **Unidades:** Papicu, Aldeota e Meireles, com horário | Média |
+| 7 | **Rodapé** com o aviso de projeto fictício | Média |
+| 8 | Imagem de compartilhamento, ícone da aba e página 404 | Média |
 
 **Fora do escopo:** entrega, login, pagamento online, painel administrativo, depoimentos, avaliações, chatbot, outros idiomas, tema escuro e seção "como é feito".
 
@@ -53,11 +54,55 @@ Uma página única, nesta ordem.
 - Arrastar para cima ou para baixo em cima do card continua rolando a página no celular.
 - Só gira o que está visível na tela, para poupar bateria.
 
-### 2.3 Carrinho
+### 2.3 Sacola (carrinho)
 
 - Uma barra com quantidade de itens e total aparece depois do primeiro item.
 - No carrinho dá para: mudar a quantidade, remover, escrever uma observação por item e escolher a unidade de retirada.
 - O pedido fica salvo no navegador da pessoa e continua lá se ela recarregar a página.
+
+### 2.4 Monte o seu
+
+Um card largo logo depois dos quatro. Ao clicar nele, a página desce e uma área de montagem se abre ali mesmo. O link "Monte o seu", no topo, faz o mesmo.
+
+**Como funciona**
+
+1. A mesa abre com o pão de baixo, e o pão de cima fica girando no ar, esperando.
+2. Cada clique em um ingrediente faz ele cair na pilha, com a mesma animação da abertura. Ele cai por cima do último, então a ordem é a pessoa quem escolhe.
+3. O preço é somado na hora, com a lista do que já entrou.
+4. Dá para tirar qualquer ingrediente: ele sai da pilha, e os de cima descem. Também há "Recomeçar".
+5. "Adicionar à sacola" faz o pão de cima cair e fechar o hambúrguer, que entra na sacola junto com os itens do cardápio.
+6. O hambúrguer pode ser girado arrastando, como nos outros lugares. A câmera se afasta conforme a pilha cresce.
+
+**Preços dos ingredientes**
+
+O X-Salada (R$ 24,00) é a referência. Os preços do cardápio já dizem bastante: o Hambúrguer custa R$ 22,00, então tomate, alface e queijo juntos valem só R$ 2,00 no X-Salada.
+
+| Ingrediente | Preço |
+|---|---|
+| Pão (sempre incluído, com montagem e embalagem) | R$ 8,00 |
+| Carne | R$ 12,00 |
+| Carne smash | R$ 5,00 |
+| Bacon | R$ 3,00 |
+| Queijo | R$ 2,00 |
+| Ketchup ou molho de alho (cada) | R$ 2,00 |
+| Alface, tomate, cebola ou picles (cada) | R$ 1,00 |
+
+Quanto custa montar igual ao cardápio:
+
+| Receita | No cardápio | Montado |
+|---|---|---|
+| X-Salada | R$ 24,00 | R$ 26,00 |
+| X-Bacon | R$ 25,00 | R$ 27,00 |
+| Hambúrguer | R$ 22,00 | R$ 22,00 |
+| Ultra Smash | R$ 24,00 | R$ 26,00 |
+
+Montar sai até R$ 2,00 mais caro que o item pronto. Assim o cardápio continua valendo a pena, e os extras não ficam baratos demais.
+
+**Regras**
+
+- Até 10 ingredientes além do pão, repetidos ou não. Precisa de pelo menos 1 para ir à sacola.
+- Com "reduzir movimento", os ingredientes aparecem no lugar, sem cair. Sem WebGL, a lista e o preço funcionam normalmente, sem o desenho.
+- Na sacola, aparece como "Hambúrguer montado", com a lista dos ingredientes. Quantidade e observação valem como nos outros itens.
 
 ## 3. Regras e conteúdo
 
@@ -79,8 +124,10 @@ Olá, 4burgers! Quero fazer um pedido.
 2x X-Salada: R$ 48,00
    Obs.: sem tomate
 1x Ultra Smash: R$ 24,00
+1x Hambúrguer montado: R$ 27,00
+   Pão, molho de alho, carne, queijo, bacon
 
-Total: R$ 72,00
+Total: R$ 99,00
 Retirada: unidade Papicu
 ```
 
@@ -195,9 +242,11 @@ Uma etapa por vez, com teste no final de cada uma.
 | **3. Abertura** | Cena presa, controlada pela rolagem | Descer monta e subir desmonta, sem saltos. "Reduzir movimento" mostra tudo pronto |
 | **4. Cards** | Giro automático, arrastar e teclado | Os 4 giram. No celular, arrastar para o lado gira e para cima rola a página |
 | **5. Carrinho e WhatsApp** | Regras da seção 3 e testes automáticos | `npm test` passa, e a mensagem sai igual ao modelo |
-| **6. Acabamento** | Imagem de compartilhamento, ícone, 404, cabeçalhos de segurança e README | Lighthouse de 90 ou mais nas 4 categorias e `npm audit` limpo |
-| **7. Publicação** | Checklist final e passo a passo do GitHub e da Vercel | O site abre no endereço `.vercel.app`, com os cabeçalhos ativos |
+| **6. Monte o seu** | Card e área de montagem, molho de alho em 3D, queda a cada clique e soma dos preços | Montar um X-Salada dá o valor da tabela 2.4, tirar um ingrediente do meio faz os de cima descerem, e o montado chega certo na mensagem |
+| **7. Acabamento** | Imagem de compartilhamento, ícone, 404, cabeçalhos de segurança e README | Lighthouse de 90 ou mais nas 4 categorias e `npm audit` limpo |
+| **8. Publicação** | Checklist final e passo a passo do GitHub e da Vercel | O site abre no endereço `.vercel.app`, com os cabeçalhos ativos |
 
 ## 9. Mudanças depois da aprovação
 
 - **12/12/2026, versão 2:** no teste da etapa 1, o autor estranhou o hambúrguer parado. As etapas 2, 3 e 4 foram feitas juntas, e a abertura ganhou giro contínuo e arraste.
+- **12/12/2026, versão 3:** o autor pediu que a pessoa possa montar o próprio hambúrguer, com preço por ingrediente e a mesma animação da abertura. A área abre dentro do cardápio, sem página separada, e entrou como etapa 6, depois da sacola.

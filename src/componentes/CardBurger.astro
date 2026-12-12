@@ -32,6 +32,9 @@ const foto = fotos[`../assets/burgers/${burger.id}.webp`]?.default;
   <div class="flex grow flex-col p-5">
     <h3 class="font-letreiro text-2xl leading-tight">{burger.nome}</h3>
     <p class="mt-2 text-medio">{burger.descricao}</p>
-    <p class="mt-auto pt-5 text-2xl font-bold tabular-nums">{emReais(burger.precoCentavos)}</p>
+    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+      <p class="text-2xl font-bold whitespace-nowrap tabular-nums">{emReais(burger.precoCentavos)}</p>
+      <button type="button" data-adicionar={burger.id} aria-label={`Adicionar ${burger.nome} à sacola`} class="so-js botao min-h-11 min-w-[7.25rem] px-3 py-2">Adicionar</button>
+    </div>
   </div>
 </article>

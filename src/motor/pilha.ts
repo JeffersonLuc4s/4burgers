@@ -13,6 +13,7 @@ interface Ficha {
 const FICHAS: Record<Camada, Ficha> = {
   "pao-de-baixo": { altura: 16, raio: 46, contorno: "#6b3a14", impacto: 0.07 },
   molho: { altura: 1.8, raio: 30, contorno: "#6e0d08", impacto: 0.015 },
+  "molho-alho": { altura: 1.8, raio: 30, contorno: "#8f7b45", impacto: 0.015 },
   tomate: { altura: 4.6, raio: 22, contorno: "#7a130c", impacto: 0.018 },
   alface: { altura: 2.6, raio: 50, contorno: "#2f5f14", impacto: 0.015 },
   queijo: { altura: 2.6, raio: 44, contorno: "#9a5c06", impacto: 0.022 },
@@ -44,6 +45,8 @@ export interface Pose {
   rumo: number;
   /** 0 caindo, 1 assentado (molho espalhado, queijo derretido) */
   estado: number;
+  /** 1 é o tamanho normal; serve para o ingrediente retirado encolher */
+  tamanho?: number;
 }
 
 export function empilhar(camadas: Camada[]): Parte[] {
@@ -109,8 +112,8 @@ export function posicionar(partes: Parte[], giro: number, poses: (p: Parte, i: n
       x,
       y,
       z: parte.z * (1 - aperto) + pose.h,
-      largo: 1 + cede * 0.5,
-      alto: 1 - cede,
+      largo: (1 + cede * 0.5) * (pose.tamanho ?? 1),
+      alto: (1 - cede) * (pose.tamanho ?? 1),
       nivel: parte.nivel,
       contorno: parte.contorno,
       sombras,

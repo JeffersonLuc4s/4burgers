@@ -232,18 +232,40 @@ function queijo(derrete: number): Malha {
 }
 
 const PINGOS = [[0.35, 6.5], [1.25, 4], [2.0, 8], [3.1, 5], [4.1, 7], [5.2, 5.5], [5.75, 3]];
+/** Até onde o molho chega em cada ângulo. Não muda durante a queda, então cada ângulo é calculado uma vez só. */
+const alcances = new Map<number, Map<number, number>>();
+function alcanceDoMolho(fase: number) {
+  const feitos = alcances.get(fase) ?? new Map<number, number>();
+  alcances.set(fase, feitos);
+  return (a: number) => {
+    let v = feitos.get(a);
+    if (v === undefined) {
+      v = 41.6 + Math.sin(a * 4) * 0.8 + PINGOS.reduce((soma, [em, tamanho]) => soma + tamanho * Math.exp(-((Math.atan2(Math.sin(a - em - fase), Math.cos(a - em - fase)) / 0.115) ** 4)), 0);
+      feitos.set(a, v);
+    }
+    return v;
+  };
+}
+
 /** Caindo, o molho é uma gota. Ao pousar, se espalha e escorre pela borda do pão. */
-function molho(espalha: number): Malha {
-  const alcance = (a: number) =>
-    41.6 + Math.sin(a * 4) * 0.8 + PINGOS.reduce((soma, [em, tamanho]) => soma + tamanho * Math.exp(-((Math.atan2(Math.sin(a - em), Math.cos(a - em)) / 0.115) ** 4)), 0);
+function molho(espalha: number, cores: string[], fase = 0, ervas = false): Malha {
+  const alcance = alcanceDoMolho(fase);
   const linhas = [[0, 0, 0, -1], [0.7, 0, 9, 0.4], [1, 0.5, 14.4, 4], [0.985, 1.5, 15, 7], [0.955, 2.1, 14, 10], [0.88, 2, 11.6, 12.4], [0.6, 2, 8, 14.2], [0.3, 2, 4, 15.2], [0, 2, 0, 15.6]];
   const formas = linhas.map(([fator, z, raioGota, zGota]): Anel => (a) => {
     const largo = fator * alcance(a), sobra = Math.max(0, largo - 43.4);
     const r = entre(raioGota * (1 + 0.06 * Math.sin(a * 3)), Math.min(largo, 43.4 + Math.min(sobra, 2.6) + sobra * 0.08), espalha);
     return [Math.cos(a) * r, Math.sin(a) * r, entre(zGota, z - sobra * 1.15, espalha)];
   });
-  return { aneis: aneis(formas, 180), cor: porFaixa(["#a3170f", "#ad1a10", "#bb2013", "#c92717", "#d02c1a", "#d02c1a", "#d4311d", "#d4311d"]) };
+  const detalhes: Detalhe[] = [];
+  const s = sorteio(77);
+  for (let i = 0; ervas && espalha === 1 && i < 46; i++) {
+    const a = s() * VOLTA, r = Math.sqrt(s()) * 35, t = 0.5 + s() * 0.5;
+    detalhes.push({ pontos: mancha([Math.cos(a) * r, Math.sin(a) * r, 2.08], deitado(s() * 3), t * 1.5, t * 0.7, 6), normal: CIMA, cor: s() < 0.75 ? "#6f8f3a" : "#c9a75c" });
+  }
+  return { aneis: aneis(formas, 180), cor: porFaixa(cores), detalhes };
 }
+const KETCHUP = ["#a3170f", "#ad1a10", "#bb2013", "#c92717", "#d02c1a", "#d02c1a", "#d4311d", "#d4311d"];
+const ALHO = ["#cbb57c", "#d6c38e", "#e4d3a3", "#efe2ba", "#f5eac9", "#f5eac9", "#f7eed3", "#f7eed3"];
 
 function tiraDeBacon(y0: number, fase: number, comprimento: number): Malha {
   const LARGURA = 15.5, EMCIMA = 16, PASSOS = 64;
@@ -341,37 +363,39 @@ function converter(malhas: Malha[]): Geometria {
       volume += m.folha ? nz : (a[0] + c[0]) * nx + (a[1] + c[1]) * ny + (a[2] + c[2]) * nz;
     }
     const lado = volume < 0 ? -1 : 1;
-    // as quatro faces que se encontram num vértice (menos nas pontas)
-    const vizinhas = (j: number, i: number) => {
-      const lista: number[] = [];
-      for (const jj of [j - 1, j]) {
-        const k = m.rosca ? (jj + faixas) % faixas : jj;
-        if (k < 0 || k >= faixas) continue;
-        lista.push(k * L + ((i + L - 1) % L), k * L + i);
-      }
-      return lista;
-    };
-    const soma = [0, 0, 0];
+    // normal no vértice: média das quatro faces que se encontram nele (duas, nas pontas).
+    // roda dezenas de milhares de vezes por malha, por isso não cria listas pelo caminho
+    const soma = new Float64Array(3);
     const normalEm = (j: number, i: number, face: number) => {
-      soma[0] = soma[1] = soma[2] = 0;
-      for (const f of vizinhas(j, i)) {
+      let sx = 0, sy = 0, sz = 0;
+      const antes = i ? i - 1 : L - 1;
+      for (let lado4 = 0; lado4 < 4; lado4++) {
+        let k = lado4 < 2 ? j - 1 : j;
+        if (m.rosca) k = (k + faixas) % faixas;
+        if (k < 0 || k >= faixas) continue;
+        const f = k * L + (lado4 % 2 ? i : antes), f3 = f * 3;
         if (face >= 0) {
-          const cos = (n[f * 3] * n[face * 3] + n[f * 3 + 1] * n[face * 3 + 1] + n[f * 3 + 2] * n[face * 3 + 2]) / (tam[f] * tam[face]);
+          const cos = (n[f3] * n[face * 3] + n[f3 + 1] * n[face * 3 + 1] + n[f3 + 2] * n[face * 3 + 2]) / (tam[f] * tam[face]);
           if (cos < COS_QUINA) continue; // quina viva: não suaviza
         }
         const peso = face >= 0 ? 1 : 1 / tam[f];
-        soma[0] += n[f * 3] * peso; soma[1] += n[f * 3 + 1] * peso; soma[2] += n[f * 3 + 2] * peso;
+        sx += n[f3] * peso; sy += n[f3 + 1] * peso; sz += n[f3 + 2] * peso;
       }
-      const t = (Math.hypot(soma[0], soma[1], soma[2]) || 1) * lado;
-      soma[0] /= t; soma[1] /= t; soma[2] /= t;
+      const t = (Math.sqrt(sx * sx + sy * sy + sz * sz) || 1) * lado;
+      soma[0] = sx / t; soma[1] = sy / t; soma[2] = sz / t;
     };
     const ordem = lado > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
-    for (let j = 0; j < faixas; j++) for (let i = 0; i < L; i++) {
-      const cor = m.cor(j, i), cantos: [number, number][] = [[j, i], [j, (i + 1) % L], [(j + 1) % A, (i + 1) % L], [(j + 1) % A, i]];
-      for (const o of ordem) {
-        const [cj, ci] = cantos[o];
-        normalEm(cj, ci, j * L + i);
-        vertice(m.aneis[cj][ci], soma[0], soma[1], soma[2], cor, 0);
+    const cantoN = new Float64Array(12);
+    for (let j = 0; j < faixas; j++) {
+      const deBaixo = m.aneis[j], proximo = (j + 1) % A, deCima = m.aneis[proximo];
+      for (let i = 0; i < L; i++) {
+        const cor = m.cor(j, i), ao = (i + 1) % L, face = j * L + i;
+        const cantos = [deBaixo[i], deBaixo[ao], deCima[ao], deCima[i]];
+        for (let o = 0; o < 4; o++) {
+          normalEm(o < 2 ? j : proximo, o === 1 || o === 2 ? ao : i, face);
+          cantoN.set(soma, o * 3);
+        }
+        for (const o of ordem) vertice(cantos[o], cantoN[o * 3], cantoN[o * 3 + 1], cantoN[o * 3 + 2], cor, 0);
       }
     }
     for (const d of m.detalhes ?? []) {
@@ -395,8 +419,9 @@ function converter(malhas: Malha[]): Geometria {
       const base = vc;
       for (let j = 0; j < A; j++) for (let i = 0; i < L; i++) {
         normalEm(j, i, -1);
-        casca.set([...m.aneis[j][i], soma[0], soma[1], soma[2]], vc * 6);
-        vc++;
+        const p = m.aneis[j][i], q = vc++ * 6;
+        casca[q] = p[0]; casca[q + 1] = p[1]; casca[q + 2] = p[2];
+        casca[q + 3] = soma[0]; casca[q + 4] = soma[1]; casca[q + 5] = soma[2];
       }
       for (let j = 0; j < faixas; j++) for (let i = 0; i < L; i++) {
         const c = [j * L + i, j * L + ((i + 1) % L), ((j + 1) % A) * L + ((i + 1) % L), ((j + 1) % A) * L + i];
@@ -412,7 +437,8 @@ export function criarForma(nome: string, estado = 1): Geometria {
   switch (nome) {
     case "pao-de-baixo": return converter([paoDeBaixo()]);
     case "pao-de-cima": return converter([paoDeCima()]);
-    case "molho": return converter([molho(estado)]);
+    case "molho": return converter([molho(estado, KETCHUP)]);
+    case "molho-alho": return converter([molho(estado, ALHO, 0.6, true)]);
     case "queijo": return converter([queijo(estado)]);
     case "alface": return converter([alface()]);
     case "carne": return converter([carne()]);

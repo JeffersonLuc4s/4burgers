@@ -76,7 +76,7 @@ function iniciar(trilho: HTMLElement, palco: HTMLElement, mesa: HTMLImageElement
   function poseDe(i: number): Pose | null {
     const { parte, pouso, extra } = vivas[i], s = t - pouso;
     if (s >= 0) {
-      const assenta = 1 - Math.exp(-s / (parte.camada === "molho" ? 0.1 : 0.22));
+      const assenta = 1 - Math.exp(-s / (parte.camada.startsWith("molho") ? 0.1 : 0.22));
       return { h: 0, giro: parte.giro + extra + (1 - Math.exp(-s / 0.07)) * 0.5, inclina: 0, rumo: 0, estado: assenta };
     }
     const primeiro = parte.ordem === 0;

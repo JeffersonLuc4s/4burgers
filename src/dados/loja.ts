@@ -4,6 +4,7 @@
 export type Camada =
   | "pao-de-baixo"
   | "molho"
+  | "molho-alho"
   | "tomate"
   | "alface"
   | "queijo"
@@ -18,6 +19,7 @@ export type Camada =
 export const nomesDasCamadas: Record<Camada, string> = {
   "pao-de-baixo": "pão",
   molho: "molho",
+  "molho-alho": "alho",
   tomate: "tomate",
   alface: "alface",
   queijo: "queijo",
@@ -73,6 +75,33 @@ export const cardapio: Burger[] = [
     descricao: "Duas carnes finas, queijo em dobro, cebola, picles e molho.",
     camadas: ["pao-de-baixo", "molho", "carne-smash", "queijo", "carne-smash", "queijo", "cebola", "picles", "pao-de-cima"],
   },
+];
+
+export interface Ingrediente {
+  id: string;
+  nome: string;
+  precoCentavos: number;
+  camada: Camada;
+}
+
+/** Pão de baixo e de cima, montagem e embalagem. Entra em todo hambúrguer montado. */
+export const precoDoPao = 800;
+
+/** Quantos ingredientes cabem entre os pães. */
+export const maximoDeIngredientes = 10;
+
+// referência: montar um X-Salada igual ao do cardápio (R$ 24,00) dá R$ 26,00
+export const ingredientes: Ingrediente[] = [
+  { id: "carne", nome: "Carne", precoCentavos: 1200, camada: "carne" },
+  { id: "smash", nome: "Carne smash", precoCentavos: 500, camada: "carne-smash" },
+  { id: "queijo", nome: "Queijo", precoCentavos: 200, camada: "queijo" },
+  { id: "bacon", nome: "Bacon", precoCentavos: 300, camada: "bacon" },
+  { id: "alface", nome: "Alface", precoCentavos: 100, camada: "alface" },
+  { id: "tomate", nome: "Tomate", precoCentavos: 100, camada: "tomate" },
+  { id: "cebola", nome: "Cebola", precoCentavos: 100, camada: "cebola" },
+  { id: "picles", nome: "Picles", precoCentavos: 100, camada: "picles" },
+  { id: "ketchup", nome: "Ketchup", precoCentavos: 200, camada: "molho" },
+  { id: "alho", nome: "Molho de alho", precoCentavos: 200, camada: "molho-alho" },
 ];
 
 export const unidades: Unidade[] = [

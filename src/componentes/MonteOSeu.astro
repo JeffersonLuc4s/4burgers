@@ -1,0 +1,76 @@
+---
+import { ingredientes, precoDoPao } from "../dados/loja";
+import { emReais } from "../lib/dinheiro";
+---
+
+<div class="so-js mt-2">
+  <article class="relative grid overflow-clip rounded-azulejo bg-escuro text-branco md:grid-cols-[22rem_1fr] md:items-center">
+    <canvas data-desfile class="h-32 w-full sm:h-44 md:order-2 md:h-56" aria-hidden="true"></canvas>
+    <div class="p-5 pt-2 md:p-8">
+      <h3 class="font-letreiro text-3xl leading-tight sm:text-4xl">Monte o seu</h3>
+      <p class="mt-2 text-agua">Pão por {emReais(precoDoPao)}, e cada ingrediente soma o seu preço. Você escolhe a ordem.</p>
+      {/* o botão cobre o card inteiro */}
+      <button type="button" data-abrir-montador class="botao botao-mostarda mt-5 after:absolute after:inset-0" aria-controls="montar">Começar a montar</button>
+    </div>
+  </article>
+
+  <section id="montar" class="montador mt-2 scroll-mt-2" aria-labelledby="titulo-montar" hidden>
+    <div class="montador-cena">
+      <p data-aviso-montador class="absolute inset-x-3 top-3 z-10 rounded-azulejo bg-azulejo px-3 py-2 font-semibold text-ketchup-escuro" hidden></p>
+      <div
+        data-palco-montador
+        class="montador-palco azulejado"
+        role="slider"
+        tabindex="0"
+        aria-label="Girar o seu hambúrguer"
+        aria-valuemin="0"
+        aria-valuemax="360"
+        aria-valuenow="0"
+        aria-valuetext="0 graus"
+      >
+        <img data-mesa-montador src="/img/mesa.svg" alt="" width="600" height="680" loading="lazy" draggable="false" />
+        <canvas data-cena-montador aria-hidden="true"></canvas>
+      </div>
+      <div class="flex items-center justify-between gap-3 bg-azulejo p-3 sm:p-4">
+        <p class="min-w-[6.25rem] text-2xl font-bold whitespace-nowrap tabular-nums" data-total-montador>{emReais(precoDoPao)}</p>
+        <button type="button" data-concluir data-texto="Adicionar à sacola" class="botao grow px-3 sm:grow-0 sm:basis-[12.5rem]">Adicionar à sacola</button>
+      </div>
+    </div>
+
+    <div class="rounded-azulejo bg-azulejo p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-4">
+        <h3 id="titulo-montar" tabindex="-1" class="font-letreiro text-xl leading-tight outline-none lg:text-2xl">O que vai dentro?</h3>
+        <button type="button" data-fechar-montador class="botao-texto -mr-2">Fechar</button>
+      </div>
+      <p class="text-medio">O último a entrar fica por cima.</p>
+
+      <ul class="mt-4 grid gap-2 min-[350px]:grid-cols-2">
+        {
+          ingredientes.map((i) => (
+            <li>
+              <button type="button" data-ingrediente={i.id} class="ingrediente">
+                <canvas data-miniatura={i.id} width="128" height="128" aria-hidden="true" />
+                <span class="min-w-0">
+                  <span class="block leading-tight font-semibold">{i.nome}</span>
+                  <span class="block text-medio tabular-nums">{emReais(i.precoCentavos)}</span>
+                </span>
+                <span data-vezes class="ingrediente-vezes" hidden />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-5 flex min-h-11 items-center justify-between gap-4">
+        <h4 class="font-semibold">De baixo para cima</h4>
+        <button type="button" data-recomecar class="botao-texto -mr-2" hidden>Recomeçar</button>
+      </div>
+      <p data-sem-fichas class="text-medio">Só o pão, por enquanto. Toque em um ingrediente para ele cair na mesa.</p>
+      <ol data-fichas class="flex flex-wrap gap-2"></ol>
+    </div>
+  </section>
+</div>
+
+<script>
+  import "../scripts/montador";
+</script>

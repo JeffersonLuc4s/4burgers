@@ -1,19 +1,90 @@
 ---
-import { loja } from "../dados/loja";
+import { loja, unidades } from "../dados/loja";
+import { MAXIMO_OBSERVACAO } from "../lib/sacola";
 import { linkDoWhatsApp } from "../lib/whatsapp";
 
 const link = linkDoWhatsApp("Olá, 4burgers! Quero fazer um pedido.");
 ---
 
-<section id="pedido" class="miolo scroll-mt-4 pb-20 lg:pb-28" aria-labelledby="titulo-pedido">
-  <div class="flex flex-col gap-8 border-t-2 border-escuro pt-8 md:flex-row md:items-end md:justify-between">
-    <div>
-      <h2 id="titulo-pedido" class="font-letreiro text-4xl leading-tight sm:text-5xl">Peça pelo WhatsApp</h2>
-      <p class="mt-3 max-w-[52ch] text-medio">Só retirada, sem entrega. Diga o que vai querer e em qual unidade vai buscar.</p>
+<section id="pedido" class="sacola miolo scroll-mt-4 pb-20 lg:pb-28" aria-labelledby="titulo-pedido">
+  <div class="border-t-2 border-escuro pt-8">
+    <h2 id="titulo-pedido" tabindex="-1" class="font-letreiro text-4xl leading-tight outline-none sm:text-5xl">Sua sacola</h2>
+
+    {/* sem JavaScript não há sacola: o pedido é feito direto na conversa */}
+    <div class="sem-js mt-3">
+      <p class="max-w-[52ch] text-medio">Só retirada, sem entrega. Diga no WhatsApp o que vai querer e em qual unidade vai buscar.</p>
+      <a href={link} target="_blank" rel="noopener noreferrer" class="botao mt-5">Abrir o WhatsApp</a>
     </div>
-    <div class="flex shrink-0 flex-col gap-2 md:items-end">
-      <a href={link} target="_blank" rel="noopener noreferrer" class="botao text-lg">Abrir o WhatsApp</a>
-      <p class="text-medio tabular-nums">{loja.telefone}</p>
+
+    <div class="so-js so-vazia mt-3">
+      <p class="max-w-[52ch] text-medio">Ainda não tem nada aqui. Escolha um hambúrguer do cardápio ou monte o seu.</p>
+      <a href="#cardapio" class="botao mt-5">Ver cardápio</a>
+    </div>
+
+    <div class="so-js so-cheia mt-6 grid items-start gap-2 lg:grid-cols-[1fr_24rem]">
+      <ul data-linhas class="grid gap-2"></ul>
+
+      <div class="rounded-azulejo bg-azulejo p-5">
+        <fieldset>
+          <legend class="text-lg font-bold">Onde você vai buscar?</legend>
+          <p class="text-medio">Só retirada, sem entrega.</p>
+          <div class="mt-3 grid gap-2">
+            {
+              unidades.map((u) => (
+                <label class="unidade">
+                  <input type="radio" name="unidade" value={u.id} aria-describedby="falta-unidade" />
+                  <span>
+                    <span class="block font-semibold">{u.nome}</span>
+                    <span class="block text-sm text-medio">{u.endereco}</span>
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+          <p id="falta-unidade" data-falta-unidade class="mt-3 font-semibold text-ketchup-escuro" hidden>Escolha uma unidade para enviar o pedido.</p>
+        </fieldset>
+
+        <p class="mt-6 flex items-baseline justify-between gap-4 border-t-2 border-agua pt-4">
+          <span class="text-lg font-bold">Total</span>
+          <span class="text-3xl font-bold tabular-nums" data-total-sacola></span>
+        </p>
+        <a href={link} target="_blank" rel="noopener noreferrer" data-enviar class="botao mt-4 w-full text-lg">Enviar pelo WhatsApp</a>
+        <p class="mt-3 text-sm text-medio">O WhatsApp abre com o pedido escrito, e você escolhe para quem enviar. O número da loja é fictício: <span class="whitespace-nowrap">{loja.telefone}</span>.</p>
+        <button type="button" data-esvaziar class="botao-texto mt-2 -ml-2">Esvaziar sacola</button>
+      </div>
     </div>
   </div>
+
+  <template data-molde-linha>
+    <li class="rounded-azulejo bg-azulejo p-4 sm:p-5">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h3 class="text-xl leading-tight font-bold" data-nome></h3>
+          <p class="mt-1 text-medio" data-detalhe></p>
+        </div>
+        <p class="shrink-0 text-xl leading-tight font-bold tabular-nums" data-preco></p>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div class="contador">
+          <button type="button" data-menos>−</button>
+          <span data-quantidade></span>
+          <button type="button" data-mais>+</button>
+        </div>
+        <button type="button" data-remover class="botao-texto order-2 -mr-2 ml-auto sm:order-3 sm:ml-0">Remover</button>
+        <input data-obs type="text" maxlength={MAXIMO_OBSERVACAO} placeholder="Observação" autocomplete="off" class="campo order-3 w-full sm:order-2 sm:w-auto sm:grow" />
+      </div>
+    </li>
+  </template>
 </section>
+
+<div data-barra class="barra so-js" data-escondida>
+  <div class="miolo flex min-h-16 items-center justify-between gap-4 py-2">
+    <p class="leading-tight tabular-nums"><span data-quantos class="block text-sm text-agua"></span><strong data-total-sacola class="block text-xl"></strong></p>
+    <a href="#pedido" class="botao botao-mostarda min-h-11 px-5 py-2">Ver sacola</a>
+  </div>
+</div>
+<p data-voz class="sr-only" role="status"></p>
+
+<script>
+  import "../scripts/sacola";
+</script>
