@@ -1,0 +1,19 @@
+---
+import { loja } from "../dados/loja";
+import { linkDoWhatsApp } from "../lib/whatsapp";
+
+const link = linkDoWhatsApp("Olá, 4burgers! Quero fazer um pedido.");
+---
+
+<section id="pedido" class="miolo scroll-mt-4 pb-20 lg:pb-28" aria-labelledby="titulo-pedido">
+  <div class="flex flex-col gap-8 border-t-2 border-escuro pt-8 md:flex-row md:items-end md:justify-between">
+    <div>
+      <h2 id="titulo-pedido" class="font-letreiro text-4xl leading-tight sm:text-5xl">Peça pelo WhatsApp</h2>
+      <p class="mt-3 max-w-[52ch] text-medio">Só retirada, sem entrega. Diga o que vai querer e em qual unidade vai buscar.</p>
+    </div>
+    <div class="flex shrink-0 flex-col gap-2 md:items-end">
+      <a href={link} target="_blank" rel="noopener noreferrer" class="botao text-lg">Abrir o WhatsApp</a>
+      <p class="text-medio tabular-nums">{loja.telefone}</p>
+    </div>
+  </div>
+</section>

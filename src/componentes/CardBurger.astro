@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import type { Burger } from "../dados/loja";
+import { emReais } from "../lib/dinheiro";
+
+interface Props {
+  burger: Burger;
+}
+const { burger } = Astro.props;
+
+// foto parada: aparece até o 3D carregar e fica no lugar dele se o aparelho não tiver WebGL
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/burgers/*.webp", { eager: true });
+const foto = fotos[`../assets/burgers/${burger.id}.webp`]?.default;
+---
+
+<article class="flex h-full flex-col rounded-azulejo bg-azulejo" data-burger={burger.id}>
+  <div
+    class="vitrine azulejado-card aspect-square border-b-2 border-agua"
+    data-vitrine={burger.id}
+    role="slider"
+    tabindex="0"
+    aria-label={`Girar o ${burger.nome}`}
+    aria-valuemin="0"
+    aria-valuemax="360"
+    aria-valuenow="20"
+    aria-valuetext="20 graus"
+  >
+    {foto && <Image src={foto} alt="" widths={[300, 600]} sizes="(min-width: 1280px) 294px, (min-width: 640px) 50vw, 92vw" draggable="false" />}
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="flex grow flex-col p-5">
+    <h3 class="font-letreiro text-2xl leading-tight">{burger.nome}</h3>
+    <p class="mt-2 text-medio">{burger.descricao}</p>
+    <p class="mt-auto pt-5 text-2xl font-bold tabular-nums">{emReais(burger.precoCentavos)}</p>
+  </div>
+</article>

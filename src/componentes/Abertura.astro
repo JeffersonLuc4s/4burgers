@@ -1,0 +1,62 @@
+---
+import { getImage } from "astro:assets";
+import foto from "../assets/x-salada.webp";
+import { cardapio, nomesDasCamadas, unidades } from "../dados/loja";
+import { emReais } from "../lib/dinheiro";
+
+const bairros = new Intl.ListFormat("pt-BR").format(unidades.map((u) => u.nome));
+const destaque = cardapio[0];
+const imagem = await getImage({ src: foto, widths: [480, 800, 1200] });
+
+// com animação, a imagem é só a mesa e o hambúrguer cai por cima dela;
+// sem JavaScript ou com "reduzir movimento", é a foto do X-Salada pronto
+const ANIMA = "(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 480px)";
+---
+
+<header class="trilho" data-trilho>
+  <div class="abertura azulejado" data-palco>
+    <nav class="miolo relative z-20 flex items-center justify-between gap-4 py-4 font-semibold" aria-label="Principal">
+      <a href="#unidades" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{bairros}</a>
+      <a href="#pedido" class="hidden min-h-11 items-center underline-offset-4 hover:underline sm:inline-flex">Fazer pedido</a>
+    </nav>
+
+    <div class="abertura-palavras">
+      <h1 data-palavra="marca" data-ativa><span class="text-ketchup">4</span>burgers</h1>
+      {destaque.camadas.map((camada, i) => <p data-palavra={i} class="text-ketchup" aria-hidden="true">{nomesDasCamadas[camada]}</p>)}
+      <p data-palavra="pronto" class="text-ketchup" aria-hidden="true">{destaque.nome}</p>
+    </div>
+
+    <picture>
+      <source media={ANIMA} srcset="/img/mesa.svg" width="600" height="680" />
+      <img
+        data-mesa
+        class="abertura-cena"
+        src={imagem.src}
+        srcset={imagem.srcSet.attribute}
+        sizes="(min-width: 1024px) 85vh, 110vw"
+        width="600"
+        height="680"
+        alt="X-Salada com pão de gergelim, carne, queijo, alface, tomate e molho, sobre uma mesa de madeira."
+        fetchpriority="high"
+        draggable="false"
+      />
+    </picture>
+    <canvas data-cena class="abertura-canvas" aria-hidden="true"></canvas>
+
+    <div class="abertura-texto miolo z-20">
+      <div class="grid max-w-[17rem] text-lg leading-snug font-medium text-balance lg:text-xl">
+        <p class="so-parada">São quatro hambúrgueres. Escolha o seu e peça pelo WhatsApp.</p>
+        <p class="so-animada" data-fala="comeco">São quatro hambúrgueres. Role a página e monte o primeiro.</p>
+        <p class="so-animada" data-fala="fim">
+          <strong class="block text-2xl font-bold tabular-nums">{emReais(destaque.precoCentavos)}</strong>
+          {destaque.descricao}
+        </p>
+      </div>
+      <a href="#cardapio" class="botao">Ver cardápio</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import "../scripts/abertura";
+</script>

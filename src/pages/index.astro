@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Abertura from "../componentes/Abertura.astro";
+import Cardapio from "../componentes/Cardapio.astro";
+import Pedido from "../componentes/Pedido.astro";
+import Unidades from "../componentes/Unidades.astro";
+import Rodape from "../componentes/Rodape.astro";
+---
+
+<Base
+  titulo="4burgers: quatro hambúrgueres em Fortaleza (projeto de portfólio)"
+  descricao="X-Salada, X-Bacon, Hambúrguer e Ultra Smash. Veja o cardápio e monte o pedido pelo WhatsApp. Hamburgueria fictícia, projeto de portfólio."
+>
+  <Abertura />
+  <main>
+    <Cardapio />
+    <Pedido />
+    <Unidades />
+  </main>
+  <Rodape />
+</Base>

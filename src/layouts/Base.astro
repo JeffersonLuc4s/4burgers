@@ -1,0 +1,28 @@
+---
+import "@fontsource/bowlby-one/latin-400.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import "../estilos/global.css";
+import letreiro from "@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2?url";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#cfe5dc" />
+    <link rel="preload" href={letreiro} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a href="#cardapio" class="botao fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">Pular para o cardápio</a>
+    <slot />
+  </body>
+</html>

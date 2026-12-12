@@ -1,0 +1,16 @@
+---
+import CardBurger from "./CardBurger.astro";
+import { cardapio } from "../dados/loja";
+---
+
+<section id="cardapio" class="miolo scroll-mt-4 py-20 lg:py-28" aria-labelledby="titulo-cardapio">
+  <h2 id="titulo-cardapio" class="font-letreiro text-5xl text-ketchup sm:text-6xl">Cardápio</h2>
+  <p class="mt-3 text-lg text-medio">Arraste um hambúrguer para girar.</p>
+  <ul class="mt-8 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+    {cardapio.map((burger) => <li><CardBurger burger={burger} /></li>)}
+  </ul>
+</section>
+
+<script>
+  import "../scripts/cards";
+</script>
