@@ -64,9 +64,9 @@ export const cardapio: Burger[] = [
   {
     id: "hamburguer",
     nome: "Hambúrguer",
-    precoCentavos: 2200,
-    descricao: "Pão, carne e molho.",
-    camadas: ["pao-de-baixo", "molho", "carne", "pao-de-cima"],
+    precoCentavos: 2000,
+    descricao: "Carne, queijo, picles e molho.",
+    camadas: ["pao-de-baixo", "molho", "carne", "queijo", "picles", "pao-de-cima"],
   },
   {
     id: "ultra-smash",

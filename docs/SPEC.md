@@ -1,6 +1,6 @@
 # 4burgers: especificação do site
 
-Status: **aprovada em 12/12/2026** · Versão 3 (ver seção 9)
+Status: **aprovada em 12/12/2026** · Versão 4 (ver seção 9)
 
 Mudança no meio do caminho: parar, perguntar e atualizar este arquivo.
 
@@ -46,7 +46,7 @@ Uma página única, nesta ordem.
 |---|---|---|
 | **X-Salada** | R$ 24,00 | pão, molho, tomate, alface, queijo, carne, pão |
 | **X-Bacon** | R$ 25,00 | pão, molho, carne, queijo, bacon, pão |
-| **Hambúrguer** | R$ 22,00 | pão, molho, carne, pão |
+| **Hambúrguer** | R$ 20,00 | pão, molho, carne, queijo, picles, pão |
 | **Ultra Smash** | R$ 24,00 | pão, molho, carne fina, queijo, carne fina, queijo, cebola, picles, pão |
 
 - Cada card tem: hambúrguer 3D, nome, ingredientes, preço e botão "Adicionar".
@@ -75,7 +75,7 @@ Um card largo logo depois dos quatro. Ao clicar nele, a página desce e uma áre
 
 **Preços dos ingredientes**
 
-O X-Salada (R$ 24,00) é a referência. Os preços do cardápio já dizem bastante: o Hambúrguer custa R$ 22,00, então tomate, alface e queijo juntos valem só R$ 2,00 no X-Salada.
+O X-Salada (R$ 24,00) é a referência: montar um igual sai por R$ 26,00.
 
 | Ingrediente | Preço |
 |---|---|
@@ -93,10 +93,10 @@ Quanto custa montar igual ao cardápio:
 |---|---|---|
 | X-Salada | R$ 24,00 | R$ 26,00 |
 | X-Bacon | R$ 25,00 | R$ 27,00 |
-| Hambúrguer | R$ 22,00 | R$ 22,00 |
+| Hambúrguer | R$ 20,00 | R$ 25,00 |
 | Ultra Smash | R$ 24,00 | R$ 26,00 |
 
-Montar sai até R$ 2,00 mais caro que o item pronto. Assim o cardápio continua valendo a pena, e os extras não ficam baratos demais.
+Montar sai R$ 2,00 mais caro que o item pronto, ou R$ 5,00 no caso do Hambúrguer. Assim o cardápio continua valendo a pena, e os extras não ficam baratos demais.
 
 **Regras**
 
@@ -250,3 +250,4 @@ Uma etapa por vez, com teste no final de cada uma.
 
 - **12/12/2026, versão 2:** no teste da etapa 1, o autor estranhou o hambúrguer parado. As etapas 2, 3 e 4 foram feitas juntas, e a abertura ganhou giro contínuo e arraste.
 - **12/12/2026, versão 3:** o autor pediu que a pessoa possa montar o próprio hambúrguer, com preço por ingrediente e a mesma animação da abertura. A área abre dentro do cardápio, sem página separada, e entrou como etapa 6, depois da sacola.
+- **14/12/2026, versão 4:** o Hambúrguer ganhou queijo e picles e passou de R$ 22,00 para R$ 20,00. Os preços dos ingredientes não mudaram, então montar um igual agora custa R$ 25,00.

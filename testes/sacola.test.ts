@@ -29,7 +29,7 @@ Retirada: unidade Papicu`,
 test("montar igual ao cardápio custa o que está na tabela 2.4", () => {
   const porCamada = new Map(ingredientes.map((i) => [i.camada, i.id]));
   const montar = (id: string) => precoMontado(cardapio.find((b) => b.id === id)!.camadas.flatMap((c) => porCamada.get(c) ?? []));
-  assert.deepEqual(["x-salada", "x-bacon", "hamburguer", "ultra-smash"].map(montar), [2600, 2700, 2200, 2600]);
+  assert.deepEqual(["x-salada", "x-bacon", "hamburguer", "ultra-smash"].map(montar), [2600, 2700, 2500, 2600]);
 });
 
 test("montar nunca sai mais barato que pedir pronto", () => {

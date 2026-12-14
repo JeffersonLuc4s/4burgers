@@ -46,7 +46,7 @@ Os commits até aqui: `a52cec7` (abertura 3D e cardápio) e `65d0bbe` (sacola e 
 - **O número de WhatsApp é fictício.** O botão abre a conversa sem destinatário, para nenhum desconhecido receber pedido de teste.
 - **O pedido precisa dizer em qual unidade a pessoa vai retirar.**
 - **"Monte o seu" sem página própria.** O clique no card desce a tela e abre a área ali mesmo.
-- **Preços da tabela A** para os ingredientes, calculados a partir do X-Salada. Montar sai até R$ 2,00 mais caro que o item pronto, e assim o cardápio continua valendo a pena.
+- **Preços da tabela A** para os ingredientes, calculados a partir do X-Salada. Montar sai R$ 2,00 mais caro que o item pronto (R$ 5,00 no Hambúrguer), e assim o cardápio continua valendo a pena.
 - **Nada pode parecer parado.** O que é 3D gira sozinho e responde ao arraste.
 
 Escolhas feitas durante a programação, que podem mudar sem problema:
